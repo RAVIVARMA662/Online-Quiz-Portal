@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}{{ quiz.title }} · QuizPilot{% endblock %}{% block content %}
+<div class="quiz-intro"><a class="back-link" href="{{ url_for('student_dashboard') }}">← Back to quizzes</a><div class="eyebrow">QUIZ IN PROGRESS</div><h1>{{ quiz.title }}</h1><p class="muted">{{ questions|length }} questions · {{ questions|length * 4 }} total marks</p></div>
+<form method="POST" id="quiz-form">{% for q in questions %}<section class="question-card"><div class="question-top"><span class="question-number">QUESTION {{ loop.index }}</span><span class="marks">4 marks</span></div>
+<h3>{{ q.question_text }}</h3><div class="options">{% for option in q.options_json|fromjson %}<label class="option"><input type="radio" name="question_{{ q.id }}" value="{{ loop.index0 }}" required><span>{{ option }}</span></label>{% endfor %}</div></section>{% endfor %}
+<div class="submit-row"><p class="muted tiny">All questions are compulsory. You can submit this quiz only once.</p><button class="button primary" type="submit" onclick="return confirm('Submit your answers now? You cannot attempt this quiz again.')">Submit quiz →</button></div></form>{% endblock %}

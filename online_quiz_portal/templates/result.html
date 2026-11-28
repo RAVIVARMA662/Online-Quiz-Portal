@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Quiz result · QuizPilot{% endblock %}{% block content %}
+<section class="result-card"><div class="result-check">✓</div><div class="eyebrow">QUIZ SUBMITTED</div><h1>Your result is ready.</h1><p class="muted">{{ quiz.title }}</p>
+<div class="score-circle"><strong>{{ "%.0f"|format(attempt.percentage) }}%</strong><span>Percentage</span></div>
+<div class="result-stats"><div><span>Score</span><strong>{{ attempt.score }} / {{ attempt.total_marks }}</strong></div><div><span>Grade</span><strong>{{ attempt.grade }}</strong></div></div>
+<p class="muted">Submitted on {{ attempt.attempted_at }}</p><a class="button primary" href="{{ url_for('student_dashboard') }}">Back to dashboard →</a></section>{% endblock %}

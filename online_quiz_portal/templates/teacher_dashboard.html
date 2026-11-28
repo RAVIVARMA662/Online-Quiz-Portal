@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Teacher dashboard · QuizPilot{% endblock %}{% block content %}
+<div class="heading-row"><div><div class="eyebrow">TEACHER WORKSPACE</div><h1>Results overview</h1><p class="muted">Monitor student performance across all quizzes.</p></div><div class="avatar">T</div></div>
+<div class="stats-grid"><div class="stat-card"><span>Total students</span><strong>{{ stats.students }}</strong></div><div class="stat-card"><span>Available quizzes</span><strong>{{ stats.quizzes }}</strong></div><div class="stat-card"><span>Quiz attempts</span><strong>{{ stats.attempts }}</strong></div></div>
+<div class="section-head top-gap"><div><h2>All student results</h2><p class="muted">Every submitted quiz attempt appears here.</p></div></div>
+<div class="table-wrap"><table><thead><tr><th>Student</th><th>Quiz</th><th>Score</th><th>Percentage</th><th>Grade</th><th>Attempted at</th></tr></thead><tbody>
+{% for r in rows %}<tr><td class="strong">{{ r.username }}</td><td>{{ r.title }}</td><td>{{ r.score }}/{{ r.total_marks }}</td><td>{{ "%.1f"|format(r.percentage) }}%</td><td><span class="grade">{{ r.grade }}</span></td><td>{{ r.attempted_at }}</td></tr>{% else %}<tr><td colspan="6" class="empty-cell">No students have submitted quizzes yet.</td></tr>{% endfor %}</tbody></table></div>
+<div class="note-card">Teacher access is read-only for quiz results. Teacher accounts cannot attempt student quizzes.</div>{% endblock %}
