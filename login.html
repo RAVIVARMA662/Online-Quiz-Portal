@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Sign in · QuizPilot{% endblock %}{% block content %}
+<section class="login-layout"><div class="login-story"><div class="eyebrow">LEARN · TEST · GROW</div><h1>Make every<br><em>answer count.</em></h1>
+<p>A focused space for students to take quizzes and teachers to track progress.</p><div class="story-points"><span>✓ Instant scoring</span><span>✓ Performance insights</span><span>✓ Secure access</span></div><div class="decor-circle"></div></div>
+<div class="login-card"><div class="eyebrow">WELCOME BACK</div><h2>Sign in to continue</h2><p class="muted">Enter your institute account details below.</p>
+<form method="POST" class="form-stack"><label>Username<input name="username" placeholder="Enter username" required autofocus></label>
+<label>Password<input name="password" type="password" placeholder="Enter password" required></label><button class="button primary full">Sign in <span>→</span></button></form>
+<div class="demo-box"><strong>Demo accounts</strong><br>Student: <code>student</code> / <code>student123</code><br>Teacher: <code>teacher</code> / <code>teacher123</code></div>
+<p class="tiny muted">Three incorrect password attempts lock the account.</p></div></section>{% endblock %}

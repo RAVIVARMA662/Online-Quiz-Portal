@@ -1,0 +1,1 @@
+venv/\n.venv/\n__pycache__/\n*.pyc\nquiz_portal.db\n.env\n

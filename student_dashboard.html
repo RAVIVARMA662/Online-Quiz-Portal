@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Student dashboard · QuizPilot{% endblock %}{% block content %}
+<div class="heading-row"><div><div class="eyebrow">STUDENT WORKSPACE</div><h1>Good to see you, {{ session.username }}.</h1><p class="muted">Choose a quiz and put your knowledge to the test.</p></div><div class="avatar">{{ session.username[0]|upper }}</div></div>
+<div class="section-head"><div><h2>Available quizzes</h2><p class="muted">Each quiz can be submitted only once.</p></div><span class="count-pill">{{ quizzes|length }} quizzes</span></div>
+<div class="quiz-grid">{% for q in quizzes %}<article class="quiz-card"><div class="quiz-icon">✦</div>
+{% if q.attempt_id %}<span class="status attempted">Attempted</span>{% else %}<span class="status available">Available</span>{% endif %}
+<h3>{{ q.title }}</h3><p class="muted">{{ q.description }}</p><div class="quiz-meta"><span>▤ {{ q.question_count }} questions</span><span>◎ {{ q.total_marks }} marks</span></div>
+{% if q.attempt_id %}<div class="completed-row">Score <strong>{{ q.score }}/{{ q.total_marks }}</strong><span>Grade {{ q.grade }}</span></div>{% else %}<a class="button primary full" href="{{ url_for('take_quiz',quiz_id=q.id) }}">Start quiz <span>→</span></a>{% endif %}</article>{% else %}<div class="empty-state">No quizzes are available.</div>{% endfor %}</div>
+<div class="section-head top-gap"><div><h2>Your attempt history</h2><p class="muted">A record of your completed quizzes.</p></div></div>
+<div class="table-wrap"><table><thead><tr><th>Quiz</th><th>Score</th><th>Percentage</th><th>Grade</th><th>Date</th></tr></thead><tbody>
+{% for a in attempts %}<tr><td class="strong">{{ a.title }}</td><td>{{ a.score }}/{{ a.total_marks }}</td><td>{{ "%.1f"|format(a.percentage) }}%</td><td><span class="grade">{{ a.grade }}</span></td><td>{{ a.attempted_at }}</td></tr>{% else %}<tr><td colspan="5" class="empty-cell">You have not attempted any quizzes yet.</td></tr>{% endfor %}</tbody></table></div>{% endblock %}
